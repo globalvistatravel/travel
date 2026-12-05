@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Vista Travel & Tourism</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #f59e0b;
+      --light-bg: #f1f5f9;
+      --white: #ffffff;
+      --text-muted: #64748b;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero / Home Section */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(rgba(9, 50, 86, 0.85), rgba(15, 76, 129, 0.85)),
+        radial-gradient(circle at top right, #1e3a8a, #0f172a);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 3rem;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0f172a;
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, background-color 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: #d97706;
+      transform: translateY(-2px);
+    }
+
+    /* Shared Section Styles */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* About Section */
+    #about {
+      background-color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: #475569;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .highlight-box {
+      background-color: var(--light-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .highlight-box h4 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    /* Services Section */
+    #services {
+      background-color: var(--light-bg);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* Skills / Expertise Section */
+    #skills {
+      background-color: var(--white);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-item {
+      background-color: var(--light-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background-color: #cbd5e1;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 5px;
+    }
+
+    /* Contact Section */
+    #contact {
+      background-color: var(--light-bg);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+      background-color: var(--white);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-info h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+      color: #475569;
+    }
+
+    .info-detail {
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    #formStatus {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #15803d;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        padding: 1rem 1.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .hero-content h1 {
+        font-size: 2.1rem;
+      }
+
+      .about-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">Global <span>Vista</span></a>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776;</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home" onclick="closeMenu()">Home</a></li>
+          <li><a href="#about" onclick="closeMenu()">About</a></li>
+          <li><a href="#services" onclick="closeMenu()">Services</a></li>
+          <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+          <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home / Hero Section -->
+  <section id="home">
+    <div class="hero-content">
+      <h1>Explore the World with Global Vista Travel &amp; Tourism</h1>
+      <p>Your trusted partner for seamless domestic and international tours, flight bookings, visa assistance, and customized holiday packages.</p>
+      <a href="#contact" class="btn">Plan Your Journey</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-subtitle">Dedicated to turning your travel dreams into smooth, memorable experiences.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Welcome to Global Vista Travel &amp; Tourism</h3>
+          <p>Founded with a passion for reliable and stress-free travel, Global Vista Travel &amp; Tourism connects travelers to breathtaking destinations across Pakistan and around the globe. Led by <strong>Muhammad Irfan Qureshi</strong>, our agency focuses on transparent pricing, personalized itineraries, and 24/7 traveler support.</p>
+          <p>Whether you are planning a northern areas adventure, a family holiday, Umrah travel, or an international business trip, we handle every detail from departure to return.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4>100%</h4>
+            <p>Tailored Tour Itineraries</p>
+          </div>
+          <div class="highlight-box">
+            <h4>24/7</h4>
+            <p>Dedicated Travel Assistance</p>
+          </div>
+          <div class="highlight-box">
+            <h4>50+</h4>
+            <p>Global &amp; Domestic Destinations</p>
+          </div>
+          <div class="highlight-box">
+            <h4>Trusted</h4>
+            <p>Visa &amp; Ticketing Guidance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Comprehensive travel solutions designed for individuals, families, and corporate clients.</p>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-icon">&#9992;</span>
+          <h3>Air Ticketing</h3>
+          <p>Competitive fares and instant reservations for domestic and international airlines with flexible rebooking support.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#127956;</span>
+          <h3>Domestic &amp; Northern Tours</h3>
+          <p>Guided group and private packages to Hunza, Skardu, Swat, Naran, and Kashmir with comfortable transport and hotels.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#128706;</span>
+          <h3>Visa Consultancy</h3>
+          <p>Step-by-step documentation review, appointment scheduling, and file preparation for tourist and visit visas.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#127976;</span>
+          <h3>Hotel Reservations</h3>
+          <p>Verified 3-star to 5-star hotel bookings worldwide tailored to your preferred location and budget.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#128332;</span>
+          <h3>Umrah Packages</h3>
+          <p>Complete spiritual travel packages including flights, Makkah &amp; Madinah accommodations, and ground transport.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#128188;</span>
+          <h3>Corporate &amp; Group Travel</h3>
+          <p>End-to-end logistics for business conferences, university trips, and custom group excursions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills / Core Competencies Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Our Core Skills &amp; Expertise</h2>
+      <p class="section-subtitle">The industry strengths that ensure every trip runs on schedule.</p>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Custom Itinerary Planning</span>
+            <span>98%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 98%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Flight &amp; Route Optimization</span>
+            <span>95%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 95%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Visa Documentation &amp; Processing</span>
+            <span>92%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 92%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Hospitality &amp; Client Support</span>
+            <span>99%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 99%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Budget &amp; Package Management</span>
+            <span>94%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 94%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span>Destination &amp; Local Logistics</span>
+            <span>96%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 96%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Ready to book your next adventure? Send us your inquiry and we will get right back to you.</p>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>Reach out for custom quotes, tour schedules, or visa inquiries.</p>
+          <div class="info-detail"><strong>Agency:</strong> Global Vista Travel &amp; Tourism</div>
+          <div class="info-detail"><strong>Representative:</strong> Muhammad Irfan Qureshi</div>
+          <div class="info-detail"><strong>Location:</strong> Madina Al Munawara, Saudi Arabia</div>
+          <div class="info-detail"><strong>Phone / WhatsApp:</strong> +966 5472789</div>
+          <div class="info-detail"><strong>Email:</strong> globalvista.travelagency@gmail.com</div>
+        </div>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service">
+              <option value="Tour Package">Domestic / International Tour Package</option>
+              <option value="Air Ticketing">Air Ticketing</option>
+              <option value="Visa Consultancy">Visa Consultancy</option>
+              <option value="Hotel Booking">Hotel Reservation</option>
+              <option value="Umrah Package">Umrah Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Travel Details / Message</label>
+            <textarea id="message" rows="4" placeholder="Destination, dates, number of travelers..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Inquiry</button>
+          <p id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Global Vista Travel &amp; Tourism. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript for Mobile Menu & Form Handling -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function closeMenu() {
+      document.getElementById('navMenu').classList.remove('active');
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('service').value;
+      const status = document.getElementById('formStatus');
+
+      status.style.display = 'block';
+      status.textContent = `Thank you, ${name}! Your inquiry for "${service}" has been received. Global Vista will contact you shortly.`;
+
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+
+</body>
+</html>
